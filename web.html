@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COSITERIA</title>
+  <style>
+    :root {
+      --cafe-oscuro: #ee8d0e;
+      --cafe: #ee8d0e;
+      --cafe-claro: #ee8d0e;
+      --azul-oscuro: #f0cb27;
+      --azul: #f0cb27;
+      --blanco: #fff;
+      --gris: #f6f6f6;
+      --sombra: rgba(0, 0, 0, 0.1);
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--gris);
+      color: #222;
+    }
+
+    /* --- BARRA LATERAL --- */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 260px;
+      background: linear-gradient(180deg, var(--cafe-oscuro) 0%, var(--cafe) 60%, var(--cafe-claro) 120%);
+      color: var(--blanco);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      box-shadow: 0 8px 24px var(--sombra);
+      transition: transform 0.25s ease;
+      z-index: 999;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 8px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 12px;
+    }
+
+    .logo {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+    }
+
+    .brand__name {
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      font-size: 1.25rem;
+    }
+
+    .menu {
+      list-style: none;
+      padding: 12px 0 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .menu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--blanco);
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.05s ease;
+    }
+
+    .menu a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .menu a.active {
+      background: rgba(255, 255, 255, 0.18);
+      outline: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .sidebar__footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.92rem;
+      opacity: 0.9;
+      text-align: center;
+    }
+
+    /* --- BOTÓN MENU --- */
+    .toggle {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 10px;
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      box-shadow: 0 6px 16px var(--sombra);
+      cursor: pointer;
+      z-index: 1000;
+      display: none;
+    }
+
+    .toggle span, .toggle span::before, .toggle span::after {
+      content: "";
+      display: block;
+      height: 2px;
+      width: 22px;
+      background: var(--blanco);
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .toggle span { top: 50%; transform: translate(-50%, -50%); }
+    .toggle span::before { top: -7px; }
+    .toggle span::after { top: 7px; }
+
+    /* --- CONTENIDO PRINCIPAL --- */
+    .container {
+      margin-left: 260px;
+      padding: 28px 24px 60px;
+      transition: margin-left 0.25s ease;
+      width: calc(100% - 260px);
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul) 70%);
+      color: var(--blanco);
+      padding: 40px 28px;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px var(--sombra);
+      text-align: center;
+      width: 100%;
+    }
+
+    header.hero h1 {
+      margin: 0 0 10px;
+      font-size: 2.6rem;
+      font-family: "Arial Black";
+      -webkit-text-stroke: 2px #271e21;
+      text-shadow: 0 0 10px rgba(255,64,129,0.6);
+    }
+
+    header.hero p {
+      margin: 0;
+      opacity: 0.95;
+      font-size: 1.05rem;
+      max-width: 1000px;
+      margin-inline: auto;
+      color: #000000;
+    }
+
+    /* --- SECCIONES --- */
+    .section {
+      background: var(--blanco);
+      padding: 28px 24px;
+      margin-top: 28px;
+      border-radius: 18px;
+      box-shadow: 0 6px 16px var(--sombra);
+      line-height: 1.7;
+      width: 100%;
+    }
+
+    .section h2 {
+      margin-top: 0;
+      color: var(--azul-oscuro);
+      font-size: 1.6rem;
+      border-bottom: 2px solid var(--azul);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+
+    .section p {
+      margin: 4px 0 12px 0;
+      font-size: 1.05rem;
+      text-align: justify;
+    }
+
+    /* --- IMÁGENES DENTRO DE SECCIONES --- */
+    .img-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .img-container img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px var(--sombra);
+    }
+
+    .text {
+      flex: 1 1 400px;
+      min-width: 300px;
+    }
+
+    @media (max-width: 720px) {
+      .toggle { display: block; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .container { margin-left: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <button class="toggle" id="btnToggle" aria-label="Abrir menú"><span></span></button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="logo.jpeg" alt="Logo" class="logo" />
+      <div class="brand__name">COSITERIA</div>
+    </div>
+    <nav>
+      <ul class="menu">
+        <li><a href="#quienes-somos" class="active">Quiénes somos</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="redes.html">Redes sociales</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar__footer">© 2025 COSITERIA CREADO POR PROYECTO DE FE</div>
+  </aside>
+
+  <main class="container" id="mainContent">
+    <header class="hero">
+      <h1>Bienvenidos a COSITERIA</h1>
+      <p>Tu espacio de confianza para encontrar productos variados, de buena calidad y a precios accesibles.</p>
+    </header>
+
+    <section class="section" id="quienes-somos">
+      <h2>Quiénes somos</h2>
+      <div class="img-container">
+        <div class="text">
+          <p>
+            Somos un grupo de compañeros conformados por: Ana Vera, Camilo Mora, Didier Mendoza, Jhoyner Funez y Laura Orduz, compañeros con muchas ganas de emprender, dándonos la oportunidad de ofrecer a la gente productos variados a un precio asequible y con una calidad notoria. 
+            Este emprendimiento nace del deseo de brindar felicidad y satisfacción a las personas. <br>
+            Nos enfocamos en cuidar a nuestros clientes y garantizarles la mejor experiencia posible al adquirir nuestros productos. <br>
+            Los invitamos a acercarse y preguntar por lo que no encuentren, porque haremos todo lo posible por conseguírselo.<br>
+          </p>
+        </div>
+        <img src="quienessomos.jpeg" alt="Foto del equipo de COSITERIA" />
+      </div>
+    </section>
+
+    <section class="section" id="mision">
+      <h2>Misión</h2>
+      <p>
+        Nuestra meta con este emprendimiento es ofrecer una variedad de productos de calidad que puedan satisfacer diferentes necesidades y gustos, brindando opciones accesibles y convenientes. <br>
+        Buscamos conectar con diversos públicos y facilitarles la compra de todo lo que necesitan en un solo lugar. <br>
+        Más allá de generar ingresos, queremos aprender, crecer y asumir el reto de construir algo propio que inspire confianza y cercanía. <br> Este proyecto empezo con la idea de vender productos de entretenimiento o belleza a un precio asequible para todo mundo y una calidad excepcional, con la esperanza de satisfacer los receptores de dopamina de todas las personas que nos compren.
+      </p>
+    </section>
+
+    <section class="section" id="vision">
+      <h2>Visión</h2>
+      <div class="img-container">
+        <img src="vision.jpg" alt="Imagen de visión de futuro" />
+        <div class="text">
+          <p>
+            Ser conocida por su diversidad, accesibilidad y calidad, donde cada persona encuentre en un solo lugar productos que se adapten a su estilo de vida. <br>
+            Aspiramos a crecer de manera sostenible durante este año, expandiendo nuestra oferta y presencia, mientras construimos una marca confiable e innovadora que inspire a otros  a crear y asumir nuevos retos.<br>
+            Por esto, COSITERÍA, se proyecta como un emprendimiento novedoso y apetecido por los miembros de la comunidad educativa del Colegio Reina de la Paz, teniendo una gran acogida en la institución al ofrecer artículos en tendencia, de moda y a excelentes precios. <br>
+            Así mismo, nuestro propósito es inspirar a otros jóvenes a emprender, demostrando que las ideas se pueden materializar en proyectos que logren poner en práctica los valores institucionales. 
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const btnToggle = document.getElementById('btnToggle');
+    const sidebar = document.getElementById('sidebar');
+    const main = document.getElementById('mainContent');
+    const links = document.querySelectorAll('.menu a');
+
+    btnToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('open');
+      main.classList.toggle('push');
+    });
+
+    links.forEach(link => {
+      link.addEventListener('click', e => {
+        if (link.getAttribute('href').startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(link.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+          links.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+          sidebar.classList.remove('open');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

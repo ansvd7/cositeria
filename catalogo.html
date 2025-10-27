@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catálogo | COSITERIA</title>
+  <style>
+    :root {
+      /* --- COLORES DEL MENÚ --- */
+      --cafe-oscuro: #ee8d0e;
+      --cafe: #ee8d0e;
+      --cafe-claro: #ee8d0e;
+      --azul-oscuro: #f0cb27;
+      --azul: #f0cb27;
+      --blanco: #fff;
+      --gris: #f6f6f6;
+      --sombra: rgba(0, 0, 0, 0.1);
+
+      --principal: #7e57c2;
+      --secundario: #b388ff;
+      --fondo: #f3e5f5;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--fondo);
+      color: #222;
+      height: 100%;
+    }
+
+    /* --- SIDEBAR --- */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 260px;
+      background: linear-gradient(180deg, var(--cafe-oscuro) 0%, var(--cafe) 60%, var(--cafe-claro) 120%);
+      color: var(--blanco);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      box-shadow: 0 8px 24px var(--sombra);
+      transition: transform 0.25s ease;
+      z-index: 999;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 8px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 12px;
+    }
+
+    .logo {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+    }
+
+    .brand__name {
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      font-size: 1.25rem;
+    }
+
+    .menu {
+      list-style: none;
+      padding: 12px 0 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .menu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--blanco);
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.05s ease;
+    }
+
+    .menu a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .menu a.active {
+      background: rgba(255, 255, 255, 0.18);
+      outline: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .sidebar__footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.92rem;
+      opacity: 0.9;
+      text-align: center;
+    }
+
+    .toggle {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 10px;
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      box-shadow: 0 6px 16px var(--sombra);
+      cursor: pointer;
+      z-index: 1000;
+      display: none;
+    }
+
+    .toggle span, .toggle span::before, .toggle span::after {
+      content: "";
+      display: block;
+      height: 2px;
+      width: 22px;
+      background: var(--blanco);
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .toggle span { top: 50%; transform: translate(-50%, -50%); }
+    .toggle span::before { top: -7px; }
+    .toggle span::after { top: 7px; }
+
+    .container {
+      margin-left: 260px;
+      padding: 2vw 3vw 5vw;
+      transition: margin-left 0.25s ease;
+      width: calc(100% - 260px);
+      min-height: 100vh;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--principal) 0%, var(--secundario) 80%);
+      color: var(--blanco);
+      padding: 3vw;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+      text-align: center;
+    }
+
+    header.hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-family: "Arial Black";
+      -webkit-text-stroke: 1px #3a2767;
+      text-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+
+    header.hero p {
+      margin: 0;
+      opacity: 0.95;
+      font-size: clamp(1rem, 1.4vw, 1.1rem);
+      color: #fff;
+    }
+
+    .panel {
+      background: var(--blanco);
+      padding: 2vw;
+      margin-top: 2vw;
+      border-radius: 18px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+      width: 100%;
+    }
+
+    /* --- CATÁLOGO --- */
+    .catalogo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2vw;
+    }
+
+    .catalogo img {
+      width: 100%;
+      max-width: 1200px;
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+      height: auto;
+    }
+
+    .nota {
+      text-align: center;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #333;
+      background: #fff;
+      border-left: 5px solid var(--principal);
+      border-radius: 10px;
+      padding: 1vw 2vw;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      max-width: 800px;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 900px) {
+      .container { margin-left: 0; width: 100%; }
+      .toggle { display: block; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .catalogo img { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="toggle" id="btnToggle" aria-label="Abrir menú"><span></span></button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="logo.jpeg" alt="Logo COSITERIA" class="logo" />
+      <div class="brand__name">COSITERIA</div>
+    </div>
+
+    <nav>
+      <ul class="menu">
+        <li><a href="web.html">Quiénes somos</a></li>
+        <li><a href="catalogo.html" class="active">Catálogo</a></li>
+        <li><a href="redes.html">Redes sociales</a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar__footer">© 2025 COSITERIA CREADO POR PROYECTO DE FE</div>
+  </aside>
+
+  <main class="container">
+    <header class="hero">
+      <h1>Catálogo COSITERIA</h1>
+      <p>Explora nuestros productos y descubre las novedades más coloridas del año.</p>
+    </header>
+
+    <section class="panel">
+      <div class="catalogo">
+        <img src="1.png" alt="Página 1 del catálogo COSITERIA" />
+        <img src="2.png" alt="Página 2 del catálogo COSITERIA" />
+        <img src="3.png" alt="Página 3 del catálogo COSITERIA" />
+        <img src="4.png" alt="Página 4 del catálogo COSITERIA" />
+        <img src="5.png" alt="Página 5 del catálogo COSITERIA" />
+        <img src="6.png" alt="Página 6 del catálogo COSITERIA" />
+        <img src="11.png" alt="Página 7 del catálogo COSITERIA" />
+        <img src="12.png" alt="Página 8 del catálogo COSITERIA" />
+        <img src="13.png" alt="Página 9 del catálogo COSITERIA" />
+        <img src="14.png" alt="Página 10 del catálogo COSITERIA" />
+        <img src="15.png" alt="Página 11 del catálogo COSITERIA" />
+        <img src="16.png" alt="Página 12 del catálogo COSITERIA" />
+        <div class="nota">
+          * Pregunta por disponibilidad y precios actualizados. ¡También hacemos pedidos por encargo! 💜
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const btnToggle = document.getElementById('btnToggle');
+    const sidebar = document.getElementById('sidebar');
+    btnToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+  </script>
+</body>
+</html>

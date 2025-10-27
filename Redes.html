@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redes Sociales | COSITERIA</title>
+  <style>
+    :root {
+      --cafe-oscuro: #ee8d0e;
+      --cafe: #ee8d0e;
+      --cafe-claro: #ee8d0e;
+      --azul-oscuro: #f0cb27;
+      --azul: #f0cb27;
+      --blanco: #fff;
+      --gris: #f6f6f6;
+      --sombra: rgba(0, 0, 0, 0.1);
+
+      /* Colores propios de esta página (rosa/fucsia) */
+      --principal: #ff4081;
+      --secundario: #ff80ab;
+      --fondo: #fff0f6;
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--fondo);
+      color: #222;
+      height: 100%;
+    }
+
+    /* --- SIDEBAR (igual en todas las páginas) --- */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: 260px;
+      background: linear-gradient(180deg, var(--cafe-oscuro) 0%, var(--cafe) 60%, var(--cafe-claro) 120%);
+      color: var(--blanco);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 12px;
+      box-shadow: 0 8px 24px var(--sombra);
+      transition: transform 0.25s ease;
+      z-index: 999;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 8px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 12px;
+    }
+
+    .logo {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+    }
+
+    .brand__name {
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      font-size: 1.25rem;
+    }
+
+    .menu {
+      list-style: none;
+      padding: 12px 0 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .menu a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: var(--blanco);
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.05s ease;
+    }
+
+    .menu a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .menu a.active {
+      background: rgba(255, 255, 255, 0.18);
+      outline: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .sidebar__footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.92rem;
+      opacity: 0.9;
+      text-align: center;
+    }
+
+    /* --- BOTÓN MENÚ MÓVIL --- */
+    .toggle {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 10px;
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      box-shadow: 0 6px 16px var(--sombra);
+      cursor: pointer;
+      z-index: 1000;
+      display: none;
+    }
+
+    .toggle span, .toggle span::before, .toggle span::after {
+      content: "";
+      display: block;
+      height: 2px;
+      width: 22px;
+      background: var(--blanco);
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .toggle span { top: 50%; transform: translate(-50%, -50%); }
+    .toggle span::before { top: -7px; }
+    .toggle span::after { top: 7px; }
+
+    /* --- CONTENIDO PRINCIPAL --- */
+    .container {
+      margin-left: 260px;
+      padding: 2vw 3vw 5vw;
+      transition: margin-left 0.25s ease;
+      width: calc(100% - 260px);
+      min-height: 100vh;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--principal) 0%, var(--secundario) 80%);
+      color: var(--blanco);
+      padding: 3vw;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+      text-align: center;
+    }
+
+    header.hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-family: "Arial Black";
+      -webkit-text-stroke: 1px #5c284a;
+      text-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+
+    header.hero p {
+      margin: 0;
+      font-size: clamp(1rem, 1.4vw, 1.1rem);
+      color: #fff;
+      opacity: 0.95;
+    }
+
+    /* Caja blanca que contiene las tarjetas */
+    .panel {
+      background: var(--blanco);
+      padding: 2vw;
+      margin-top: 2vw;
+      border-radius: 18px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+
+    .redes-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2vw;
+      justify-content: center;
+      margin-top: 2vw;
+    }
+
+    .red-card {
+      background: var(--fondo);
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+      width: 360px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .red-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    }
+
+    .red-card img {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      margin-bottom: 12px;
+    }
+
+    .red-card h2 {
+      color: var(--principal);
+      font-size: 1.3rem;
+      margin: 10px 0;
+    }
+
+    .red-card a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: var(--principal);
+      color: var(--blanco);
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.2s ease;
+      font-weight: bold;
+    }
+
+    .red-card a:hover {
+      background: var(--secundario);
+    }
+
+    iframe {
+      width: 100%;
+      height: 420px;
+      border-radius: 12px;
+      border: none;
+      margin-top: 10px;
+      background: #000;
+    }
+
+    @media (max-width: 900px) {
+      .container { margin-left: 0; width: 100%; }
+      .toggle { display: block; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .redes-grid { flex-direction: column; align-items: center; }
+      .red-card { width: 90%; max-width: 420px; }
+      iframe { height: 350px; }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="toggle" id="btnToggle" aria-label="Abrir menú"><span></span></button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="logo.jpeg" alt="Logo COSITERIA" class="logo" />
+      <div class="brand__name">COSITERIA</div>
+    </div>
+
+    <nav>
+      <ul class="menu">
+        <li><a href="web.html">Quiénes somos</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="redes.html" class="active">Redes sociales</a></li>
+      </ul>
+    </nav>
+
+    <div class="sidebar__footer">© 2025 COSITERIA CREADO POR PROYECTO DE FE</div>
+  </aside>
+
+  <main class="container">
+    <header class="hero">
+      <h1>Redes Sociales</h1>
+      <p>Síguenos para conocer nuestras novedades, promociones y productos más recientes 💫</p>
+    </header>
+
+    <section class="panel">
+      <div class="redes-grid">
+        <div class="red-card">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram Logo">
+          <h2>Instagram</h2>
+          <p>Explora nuestros productos, lanzamientos y momentos especiales.</p>
+
+          <a href="https://www.instagram.com/cositeria._fe/" target="_blank">@cositeria._fe</a>
+
+          <iframe
+            src="https://www.instagram.com/reel/DQKbyHGEXuy/embed"
+            allowtransparency="true"
+          ></iframe>
+        </div>
+
+        <div class="red-card">
+          <img src="https://upload.wikimedia.org/wikipedia/en/a/a9/TikTok_logo.svg" alt="TikTok Logo">
+          <h2>TikTok</h2>
+          <p>Disfruta de nuestros videos y contenido divertido 💃🎥</p>
+
+
+          <a href="https://www.tiktok.com/@cositeria" target="_blank">@cositeria</a>
+          <iframe
+            src="https://www.tiktok.com/embed/7564173913761090837"
+            allowfullscreen
+          ></iframe>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const btnToggle = document.getElementById('btnToggle');
+    const sidebar = document.getElementById('sidebar');
+    btnToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+  </script>
+</body>
+</html>
